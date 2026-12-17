@@ -30,7 +30,7 @@ class PredioController extends Controller
     public function create()
     {
         return view('predios.create');
-        
+
     }
 
     /**
@@ -38,7 +38,21 @@ class PredioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datosValidados = $request->validate([
+            'identificacion' => 'required|unique:predios|max:255',
+            'propietario' => 'required|max:255',
+            'direccion' => 'required|max:255',
+            'area' => 'required|max:255',
+            'avaluo' => 'required|max:255',
+            'latitud1' => 'required|numeric',
+            'longitud1' => 'required|numeric',
+            'latitud2' => 'required|numeric',
+            'longitud2' => 'required|numeric',
+            'latitud3' => 'required|numeric',
+            'longitud3' => 'required|numeric',
+            'latitud4' => 'required|numeric',
+            'longitud4' => 'required|numeric'
+        ]);
     }
 
     /**
