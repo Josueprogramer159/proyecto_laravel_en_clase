@@ -53,6 +53,8 @@ class PredioController extends Controller
             'latitud4' => 'required|numeric',
             'longitud4' => 'required|numeric'
         ]);
+        Predio::create($datosValidados);
+        return redirect()->route('predios.index')->with('success', 'Predio creado exitosamente.');
     }
 
     /**
